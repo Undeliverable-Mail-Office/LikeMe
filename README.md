@@ -19,7 +19,11 @@ Production assets retain literal `@latest` URLs.
 Install browser test dependencies with `npm ci --prefix tests/browser`.
 Install Chromium with `cd tests/browser && npx playwright install chromium`.
 Run `make test-shared-ui` to verify the exported Pages artifact against the shared candidate.
+Run `make test` to run the release contract, LoopAware site identifier, and shared UI browser tests.
 Run `make ci` to complete the application checks.
+
+GitHub Actions runs `make test` for every pull request and every push to `main` through `.github/workflows/unit-tests.yml`.
+This workflow does not replace the final `make ci` gate.
 
 `tests/browser/candidate.json` records the candidate revision and asset digests.
 The browser tests verify each downloaded asset before they serve it at the production URL.
