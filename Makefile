@@ -9,9 +9,11 @@ PAGES_BRANCH ?= gh-pages
 PAGES_VERSION ?=
 PAGES_DEPLOY_ARGS ?=
 
-.PHONY: ci test-shared-ui pages-build release-contract-test loopaware-site-id-test release pages-artifact publish-release publish deploy pages-deploy
+.PHONY: ci test test-shared-ui pages-build release-contract-test loopaware-site-id-test release pages-artifact publish-release publish deploy pages-deploy
 
 ci: pages-build release-contract-test loopaware-site-id-test test-shared-ui
+
+test: release-contract-test loopaware-site-id-test test-shared-ui
 
 pages-build:
 	@PAGES_DIST_DIR="$(PAGES_DIST_DIR)" ./scripts/build-pages-artifact.sh
